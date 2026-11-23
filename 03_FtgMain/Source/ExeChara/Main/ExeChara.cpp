@@ -667,6 +667,7 @@ namespace GAME
 	{
 		ResetRect ();
 		m_dispChara->EndBattle ();
+		m_btlPrm.BreakReset ();	
 	}
 
 

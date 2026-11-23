@@ -1208,7 +1208,9 @@ namespace GAME
 		const int32_t BREAK_RECOVERY = 10;	//自然回復値[/F]
 		//const int32_t BREAK_RECOVERY = 1;	//自然回復値[/F]
 		const int32_t BREAK_RECOVERY_KEY = 100;	//能動回復値[回数]
-		const int32_t BREAK_TIME_PITCH = 10;	//ブレイク状態からカウント[/F]
+		//const int32_t BREAK_TIME_PITCH = 10;	//赤ブレイク状態からカウント[/F]
+		const int32_t BREAK_TIME_PITCH = 15;	//赤ブレイク状態からカウント[/F]
+		//const int32_t BREAK_TIME_PITCH = 20;	//赤ブレイク状態からカウント[/F]
 
 #if 0
 

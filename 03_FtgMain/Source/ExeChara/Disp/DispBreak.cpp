@@ -101,25 +101,51 @@ namespace GAME
 		m_ccl->SetValid ( T );
 
 
+		//表示位置関連
 		float bx = G_BASE_POS ().x;	//基準位置
+		bool scrY = G_FTG()->GetScrollY();	//月日星特殊打ち上げ時
+
 
 		//キャラ位置から円形
-		const float r = 250.f;
 		VEC2 pos = btlPrm.GetPos();
 		float x = pos.x + bx;
+		float r = 250.f;
 		
-		//画面端で補正
-		const float margin = r + 20.f;
-		if ( x < margin )
+		if ( scrY )
 		{
-			x = margin;
+			//特殊時は補正しない
 		}
-		if ( x > 1280 - margin )
+		else
 		{
-			x = 1280 - margin;
+			//画面端で補正
+			const float margin = r + 20.f;
+			if ( x < margin )
+			{
+				x = margin;
+			}
+			if ( x > 1280 - margin )
+			{
+				x = 1280 - margin;
+			}
 		}
 		
-		m_ccl->SetCircle ( s3d::Circle { x, pos.y - 250, r } );
+		//ｙ方向
+		float y = 0;
+		float rev_y = 250.f;
+		if ( scrY )
+		{
+			//スクロール中は上に表示
+			y = pos.y + G_BASE_POS().y - rev_y - 250;
+			r = 12.f;
+		}
+		else
+		{
+			//スクロール中でないときはキャラ位置に表示
+			y = pos.y - rev_y;
+		}
+
+		//位置設定
+		m_ccl->SetCircle ( s3d::Circle { x, y, r } );
 
 
 		//色
@@ -168,6 +194,11 @@ namespace GAME
 	}
 
 	void DispBreak::Off ()
+	{
+		m_strValue->SetValid ( F );
+	}
+
+	void DispBreak::EndBattle ()
 	{
 		m_strValue->SetValid ( F );
 	}

@@ -43,6 +43,9 @@ namespace GAME
 		void On ();
 		void Off ();
 
+		//戦闘終了
+		void EndBattle ();
+
 	private:
 
 		void CLR ( bool bBreakOn, int32_t value );
