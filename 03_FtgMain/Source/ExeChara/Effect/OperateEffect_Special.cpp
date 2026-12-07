@@ -64,6 +64,9 @@ namespace GAME
 		else if ( pEffect->Name.Is ( U"礫0" ) ) { pExeEffect->SetShader ( F ); }
 		else if ( pEffect->Name.Is ( U"礫1" ) ) { pExeEffect->SetShader ( F ); }
 		else if ( pEffect->Name.Is ( U"礫2" ) ) { pExeEffect->SetShader ( F ); }
+		else if ( pEffect->Name.Is ( U"コズミックEf" ) ) { pExeEffect->SetShader ( F ); }
+		else if ( pEffect->Name.Is ( U"イクリプスゲイザーEf" ) ) { pExeEffect->SetShader ( F ); }
+		else if ( pEffect->Name.Is ( U"イクリプスゲイザーしっぽ" ) ) { pExeEffect->SetShader ( F ); }
 
 		//それ以外は基本オン
 		else { pExeEffect->SetShader ( T ); }

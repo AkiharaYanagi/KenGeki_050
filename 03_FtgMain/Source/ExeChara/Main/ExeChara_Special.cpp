@@ -1312,6 +1312,22 @@ namespace GAME
 	void ExeChara::SpAct_E0 ( const P_ExeChara & pOther )
 	{
 		//エネミーゼロ if ( m_name == CHARA_ENEMY_ZERO )
+
+		//ジャンプにアクセル減少
+		bool bJ_V = IsNameActionFrame ( U"垂直ジャンプ", 0 );
+		bool bJ_F = IsNameActionFrame ( U"前方ジャンプ", 0 );
+		bool bJ_B = IsNameActionFrame ( U"後方ジャンプ", 0 );
+		if ( bJ_V || bJ_F || bJ_B )
+		{
+			m_btlPrm.AddAccel ( -100 );
+		}
+
+		if ( IsNameActionFrame ( U"イクリプスゲイザー成立", 0 ) )
+		{
+			TopByZ ();
+			SetPosEachOther ( VEC2 ( 160, 0 ) );	//位置同期
+		}
+
 		if ( IsNameActionFrame ( U"超必殺技A0", 3 ) )
 		{
 			pOther->GetrBtlPrm().SetScpStop ( 60 );

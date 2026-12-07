@@ -220,7 +220,7 @@ namespace GAME
 
 
 		//追加
-		pExe->BtlPrm_Move_Input();					//バトルパラメータの入力処理
+		pExe->BtlPrm_Move_Input();	//バトルパラメータの入力処理
 		pExe->PostMove_Effect ();	//エフェクト動作
 
 

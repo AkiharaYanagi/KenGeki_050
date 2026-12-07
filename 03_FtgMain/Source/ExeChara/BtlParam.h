@@ -126,8 +126,11 @@ namespace GAME
 		float	m_vel_recoil { 0 };		//反動(ノックバック)速度
 		float	m_pos_x_recoil { 0 };	//反動(ノックバック)位置
 
-		float	m_vib { 0.f };			//振動量
+		float	m_acc_Taikou { 0.f };	//剣撃対抗の個別保存値
 
+
+		//演出
+		float	m_vib { 0.f };			//振動量
 		_CLR	m_color { 0xffffffff };	//色
 
 		//Result用
@@ -138,6 +141,11 @@ namespace GAME
 		float	m_reviseThrow { 1.f };		//投げ後の連続技中補正
 		float	m_reviseOverDrive { 1.f };	//超必後の連続技中補正
 		float	m_confirmed_revise { 1.f };	//最終確定補正値
+
+
+		//永久パターン制限システム
+		int32_t		m_patternLimit { 0 };	//永久パターン制限値
+
 
 		//キャラ個別
 		float	m_reina_od_vx { 0 };		//レイナ：超必殺技速度

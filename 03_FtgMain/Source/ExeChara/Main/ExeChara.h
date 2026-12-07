@@ -179,7 +179,7 @@ namespace GAME
 		void PreMove_Effect ();		//スクリプト処理 前 エフェクト動作
 
 		//PostScriptMove
-		void BtlPrm_Move_Input ();	//バトルパラメータ入力処理
+		void BtlPrm_Move_Input ();	//バトルパラメータ入力処理 (剣撃対抗など)
 		void PostMove_Effect ();	//スクリプト処理 後 エフェクト動作
 		void MoveTimer ();			//タイマ稼働
 		void CheckLife ();			//ライフ判定
@@ -647,6 +647,8 @@ namespace GAME
 		//ブレイクゲージ表示を設定（互いに判定後の反映）Decisionで行う
 		void DispBreakGauge ( bool b ) { m_btlPrm.SetbBreakDisp ( b ); }
 
+		//剣撃対抗処理
+		void KenGeki_Taikou ();
 
 	};
 

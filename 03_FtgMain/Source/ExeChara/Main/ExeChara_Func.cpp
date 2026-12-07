@@ -26,6 +26,27 @@ namespace GAME
 	//バトルパラメータ入力処理
 	void ExeChara::BtlPrm_Move_Input ()
 	{
+		m_btlPrm.Move_Input ();
+
+		KenGeki_Taikou ();	//剣撃対抗処理
+
+
+		//デバッグ表示
+		if ( GetPlayerID () == PLAYER_ID_2 )
+		{
+			DBGOUT_WND_F ( DBGOUT_0, U"m_btlPrm.m_acc_recoil = {}"_fmt( m_btlPrm.GetAccRecoil() ) );
+		}
+
+	}
+	//================================================
+
+
+
+
+	//================================================
+	//剣撃対抗処理
+	void ExeChara::KenGeki_Taikou ()
+	{
 		//==========================================
 		//◆ 自分・攻撃 -> 相手・くらい
 		//ヒット発生(攻撃成立側)
@@ -37,11 +58,6 @@ namespace GAME
 		//==========================================
 
 		P_ExeChara pOther =  m_pOther.lock();
-
-		//----------------------------------------------------------
-		//バトルパラメータ入力
-		m_btlPrm.Move_Input ();
-
 
 		//----------------------------------------------------------
 		// 向き
@@ -111,60 +127,6 @@ namespace GAME
 		//-----------------------------------------------------
 		//ゲージ処理
 		
-
-#if 0
-
-		//@info 剣撃ゲージ消費で移項可能かチェック
-
-		//現在値と比較
-		const int COST = 500;
-		int balance = pOther->m_btlPrm.GetBalance ();
-		if ( balance < COST )
-		{
-			//足りないとき遷移しない
-		}
-		else
-		{
-			//必要量があれば消費して遷移する
-			pOther->m_btlPrm.AddBalance ( -1 * COST );
-
-			//成立時
-			accRecoil *= 10;
-			accRecoil += -10;
-
-			//成立フラグ
-			pOther->m_btlPrm.SetTaikou ( T );
-			//フレーム最初にFalse、以降同一フレーム処理で判定に用いる
-			//主にエフェクト発生
-
-			//自身の受付時間を解除
-			pOther->m_btlPrm.GetTmr_Taikou()->Clear ();;
-			}
-
-#endif // 0
-
-#if 0
-
-		//アクセルゲージに変更
-
-		//@info アクセルゲージ消費で移項可能かチェック
-		//現在値と比較
-		const int COST = 100;
-		int accel = pOther->m_btlPrm.GetAccel ();
-
-		//足りないとき何もしない
-		if ( accel < ACCEL_MIN + COST )
-		{
-			return;
-		}
-
-
-		//アクセル値に必要量があれば消費して遷移する
-		pOther->m_btlPrm.AddAccel ( -1 * COST );
-
-#endif // 0
-
-		//剣撃ゲージに変更
 		//剣撃ゲージ消費で移項可能かチェック
 		//現在値と比較
 		const int COST = 1000;
@@ -182,21 +144,23 @@ namespace GAME
 			return;
 		}
 
-		//剣撃ゲージに必要量があれば消費して遷移する
+		//剣撃ゲージに必要量があれば消費する
 		pOther->m_btlPrm.AddBalance ( -1 * COST_revise );
-
 
 		//超必殺技ゲージにプラス
 		pOther->m_btlPrm.AddMana ( COST_revise );
 
+		//自身の受付時間を解除
+		//pOther->m_btlPrm.GetTmr_Taikou()->Clear ();;
+
 
 		//-----------------------------------------------------
-		//成立時
+		//以下、成立時
 		P_CharaInput pChInp = pOther->GetpCharaInput();
-#if 0
 
 		//---------------------------------------------
 		//上下の判定
+#if 0
 		bool bLvr8 = pChInp->IsLvr8 ();	// 上方向が入力されているとき
 
 		if ( bLvr8 )

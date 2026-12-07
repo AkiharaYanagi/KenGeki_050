@@ -99,6 +99,8 @@ namespace GAME
 		m_reviseThrow = rhs.m_reviseThrow;		//投げ後の連続技中補正
 		m_reviseOverDrive = rhs.m_reviseOverDrive;		//超必後の連続技中補正
 		m_confirmed_revise = rhs.m_confirmed_revise;		//最終確定補正値
+
+		m_patternLimit = rhs.m_patternLimit;		//永久パターン制限システム
 	}
 
 	BtlParam::~BtlParam ()
@@ -235,6 +237,8 @@ namespace GAME
 		m_confirmed_revise = 1.f;
 
 		m_reina_od_vx = 0;
+
+		m_patternLimit = 0;	//永久パターン制限システム
 	}
 
 	void BtlParam::TimerMove ()
@@ -559,6 +563,15 @@ namespace GAME
 
 		//-------------------------------------------------
 		//ライフ関連
+
+#if 0
+
+		if ( GetPlayerID () == PLAYER_ID_2 )
+		{
+			DBGOUT_WND_F ( DBGOUT_0, U"m_tmrWhiteDamage = {}"_fmt( m_tmrWhiteDamage->GetTime () ) );
+		}
+
+#endif // 0
 
 		//白ダメージ回復
 		if ( 0 < m_white_damage ) 
