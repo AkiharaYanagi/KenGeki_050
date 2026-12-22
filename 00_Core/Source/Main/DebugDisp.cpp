@@ -23,10 +23,11 @@ namespace GAME
 	//====================================================
 
 	//バージョン表記
-	s3d::String g_VERSION = U"ver_0.78";
+	s3d::String g_VERSION = U"ver_0.79";
 
 #if 0
-//	ver 0.78	2026/11/00(曜) バトル優先修正
+//	ver 0.79	2026/12/00(曜) バトル優先修正
+//	ver 0.78	2026/11/14(土) ブレイクシステム修正
 //	ver 0.77	2026/09/28(月) 微修正
 //	ver 0.76	2026/09/28(月) 大幅修正
 //	ver 0.75	2026/08/14(金) 緊急修正
@@ -60,7 +61,7 @@ namespace GAME
 
 
 //デバッグ表示切替
-#define G_DEBUG_FLAG	1
+#define G_DEBUG_FLAG	0
 
 
 
@@ -129,8 +130,8 @@ namespace GAME
 	//====================================================
 	//体験版切替
 
-//	const bool g_bTRIAL = T;
-	const bool g_bTRIAL = F;
+	const bool g_bTRIAL = T;
+//	const bool g_bTRIAL = F;
 	//====================================================
 
 

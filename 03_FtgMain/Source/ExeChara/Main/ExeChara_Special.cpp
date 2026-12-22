@@ -1322,6 +1322,12 @@ namespace GAME
 			m_btlPrm.AddAccel ( -100 );
 		}
 
+		if ( IsNameActionFrame ( U"落下", 0 ) )
+		{
+			//落下時に強制振り向き
+			m_btlPrm.LookOther_forced ();
+		}
+
 		if ( IsNameActionFrame ( U"イクリプスゲイザー成立", 0 ) )
 		{
 			TopByZ ();

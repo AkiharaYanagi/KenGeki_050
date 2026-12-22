@@ -31,10 +31,14 @@ namespace GAME
 //	const float DispBreak::Z_GAUGE_ACCEL = Z_EFF + 0.08f;	//他ゲージより後ろ
 	const float DispBreak::Z_GAUGE_ACCEL = Z_EFF;
 
+	const int32_t DispBreak::RECT_W = 300;
+	const int32_t DispBreak::RECT_H = 15;
 
 
 	DispBreak::DispBreak ()
 	{
+#if 0
+
 		//-----------------------------------------
 		//円形表示
 		m_ccl = std::make_shared < GamePrimitiveCircle > ();
@@ -43,6 +47,38 @@ namespace GAME
 		m_ccl->SetValid ( F );
 		AddpTask ( m_ccl );
 		GRPLST_INSERT ( m_ccl );
+#endif // 0
+
+
+		//-----------------------------------------
+		//矩形背景表示
+		m_rectBg = std::make_shared < GamePrimitiveRect > ();
+		m_rectBg->SetSize ( RECT_W + 4, RECT_H + 4);
+		m_rectBg->SetZ ( Z_EFF );
+		m_rectBg->SetValid ( T );
+		m_rectBg->SetColor ( _CLR ( 0.4f, 0.4f, 0.4f, 1.f ) );
+		AddpTask ( m_rectBg );
+		GRPLST_INSERT ( m_rectBg );
+
+
+		//-----------------------------------------
+		//矩形表示
+		m_rect = std::make_shared < GamePrimitiveRect > ();
+		m_rect->SetSize ( RECT_W, RECT_H );
+		m_rect->SetZ ( Z_EFF );
+		m_rect->SetValid ( T );
+		m_rect->SetColor ( _CLR ( 0.5f, 0.5f, 0.5f, 1.f ) );
+		AddpTask ( m_rect );
+		GRPLST_INSERT ( m_rect );
+
+		//-----------------------------------------
+		//Break表示
+		m_Break = std::make_shared < GameGraphic > ();
+		m_Break->AddTexture_FromArchive ( U"Battle\\Break.png" );
+		m_Break->SetZ ( Z_EFF );
+		AddpTask ( m_Break );
+		GRPLST_INSERT ( m_Break );
+
 
 		//-----------------------------------------
 		//値
@@ -67,25 +103,74 @@ namespace GAME
 		{
 			m_strValue->SetPos ( VEC2 ( BG_POS_X_1P, 400 ) );
 			m_strValue->SetStr ( U"P1_Break" );
+
+			m_rectBg->SetPos ( VEC2 ( BG_POS_X_1P - 2, 900 - 2 ) );
+			m_rect->SetPos ( VEC2 ( BG_POS_X_1P, 900 ) );
+			m_Break->SetPos ( VEC2 ( BG_POS_X_1P - 96 - 4, 900 - 16 ) );
 		}
 		else if ( PLAYER_ID_2 == m_playerID )
 		{
 			m_strValue->SetPos ( VEC2 ( 1100, 400 ) );
 			m_strValue->SetStr ( U"P2_Break" );
+
+			float BX = 1280 - BG_POS_X_1P - RECT_W;
+			m_rectBg->SetPos ( VEC2 ( 1280 - BG_POS_X_1P - RECT_W - 2, 900 - 2 ) );
+			m_rect->SetPos ( VEC2 ( BX, 900 ) );
+			m_Break->SetPos ( VEC2 ( BX + RECT_W + 4, 900 - 16 ) );
 		}
 	}
 
 	void DispBreak::Update ( const BtlParam & btlPrm )
 	{
+
+		//------------------------------------------------
+
 		//値は毎回セットする
 		int32_t value = btlPrm.GetBreak ();
 		m_strValue->SetStr ( U"{}"_fmt( value ) );
 
 
+		//------------------------------------------------
+		// rect 表示
+		
+		//負数のとき減算
+		int32_t disp_value = value;
+		if ( value < 0 )
+		{
+			disp_value = BREAK_MAX + value;
+		}
+
+		//幅
+		int32_t W = (int32_t)(RECT_W * ( float ) disp_value / ( float ) BREAK_MAX);
+		m_rect->SetSize ( W, RECT_H );
+
+		//位置
+		float X = BG_POS_X_1P;
+		if ( PLAYER_ID_1 == m_playerID )
+		{
+			X = BG_POS_X_1P + ( RECT_W - W );
+			m_rect->SetPos ( VEC2 ( X, 900 ) );
+		}
+
+		//非稼働状態は非表示
+		if ( ! btlPrm.GetbBreak () )
+		{
+			CLR_Gray ();
+			return; 
+		}
+		//色
+		bool bBreakHit = btlPrm.GetbBreakHit ();
+		CLR ( bBreakHit, value );
+#if 0
+
+		//------------------------------------------------
+		// circle 表示
+		
 		//非稼働状態は非表示
 		if ( ! btlPrm.GetbBreak () )
 		{
 			m_ccl->SetValid ( F );
+			CLR_Gray ();
 			return; 
 		}
 
@@ -149,8 +234,8 @@ namespace GAME
 
 
 		//色
-		CLR ( btlPrm.GetbBreakHit (), value );
-		//m_ccl->Draw ();
+		bool bBreakHit = btlPrm.GetbBreakHit ();
+		CLR ( bBreakHit, value );
 
 		//値から角度に変換
 		double theta = MapRange ( value, 0, BREAK_MAX, 0_deg, 360_deg );
@@ -186,6 +271,8 @@ namespace GAME
 				m_ccl->SetAngle ( theta );
 			}
 		}
+
+#endif // 0
 	}
 
 	void DispBreak::On ()
@@ -204,16 +291,16 @@ namespace GAME
 	}
 
 
-	void DispBreak::CLR ( bool bBreakHit, int32_t value )
+	//色
+	void DispBreak::CLR ( bool hit, int32_t value )
 	{
-		//色
 		if ( value < 0 ) //ブレイク状態
 		{
 			CLR_Red ();
 		}
 		else //開始状態
 		{
-			if ( bBreakHit ) //初回
+			if ( hit ) //初回
 			{
 				CLR_White ();
 			}
@@ -226,20 +313,34 @@ namespace GAME
 
 	void DispBreak::CLR_Red ()
 	{
-		m_ccl->SetColor0 ( _CLR( 1.0f, 1.0f, 1.0f, 0.5f ) );
-		m_ccl->SetColor1 ( _CLR( 1.0f, 0.5f, 0.5f, 0.8f ) );
+		//m_ccl->SetColor0 ( _CLR( 1.0f, 1.0f, 1.0f, 0.5f ) );
+		//m_ccl->SetColor1 ( _CLR( 1.0f, 0.5f, 0.5f, 0.8f ) );
+
+		m_Break->SetColor ( _CLR ( 1.0f, 0.5f, 0.5f, 1.0f ) );
+		m_rect->SetColor ( _CLR ( 1.0f, 0.5f, 0.5f, 1.f ) );
 	}
 
 	void DispBreak::CLR_Blue ()
 	{
-		m_ccl->SetColor0 ( _CLR( 0.8f, 0.8f, 1.0f, 0.5f ) );
-		m_ccl->SetColor1 ( _CLR( 0.5f, 0.5f, 1.0f, 0.5f ) );
+		//m_ccl->SetColor0 ( _CLR( 0.8f, 0.8f, 1.0f, 0.5f ) );
+		//m_ccl->SetColor1 ( _CLR( 0.5f, 0.5f, 1.0f, 0.5f ) );
+
+		m_Break->SetColor ( _CLR ( 1.0f, 1.0f, 1.0f, 1.0f ) );
+		m_rect->SetColor ( _CLR ( 0.5f, 0.5f, 1.0f, 1.f ) );
 	}
 
 	void DispBreak::CLR_White ()
 	{
-		m_ccl->SetColor0 ( _CLR( 1.0f, 1.0f, 1.0f, 1.0f ) );
-		m_ccl->SetColor1 ( _CLR( 1.0f, 1.0f, 1.0f, 1.0f ) );
+		//m_ccl->SetColor0 ( _CLR( 1.0f, 1.0f, 1.0f, 1.0f ) );
+		//m_ccl->SetColor1 ( _CLR( 1.0f, 1.0f, 1.0f, 1.0f ) );
+
+		m_rect->SetColor ( _CLR( 1.0f, 1.0f, 1.0f, 1.0f ) );
+	}
+
+	void DispBreak::CLR_Gray ()
+	{
+		m_Break->SetColor ( _CLR ( 0.5f, 0.5f, 0.5f, 1.0f ) );
+		m_rect->SetColor ( _CLR( 0.5f, 0.5f, 0.5f, 1.0f ) );
 	}
 
 

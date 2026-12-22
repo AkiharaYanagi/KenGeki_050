@@ -178,13 +178,13 @@ namespace GAME
 			if ( IsNameAction ( U"空中必殺技着地") ) { return T; }
 			if ( IsNameAction ( U"空中必殺技成立") ) { return T; }
 
+#if 0
 			if ( IsNameAction ( U"中攻撃") )
 			{
 				uint32 i = m_pScript->Index.Get();
 				if ( 0 <= i && i <= 18 )
 				{ return T; }
 			}
-#if 0
 			//通常技の初段を対抗不可に
 			if ( IsNameAction ( U"小攻撃") )
 			{
@@ -274,7 +274,15 @@ namespace GAME
 #endif // 0
 
 		case CHARA_REINA:
+			
+			
+#if 0
+
 			if ( IsNameAction ( U"ヴィバーロ空中") ) { return T; }
+
+#endif // 0
+
+
 			if ( IsNameAction ( U"ヴァンガーテEX") ) { return T; }
 			if ( IsNameAction ( U"ヴァンガーテEX1") ) { return T; }
 			if ( IsNameAction ( U"ヴァンガーテEX2") ) { return T; }

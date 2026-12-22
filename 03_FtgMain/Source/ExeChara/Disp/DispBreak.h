@@ -25,8 +25,11 @@ namespace GAME
 		int32_t		m_value { 10000 };	//ブレイクゲージ値
 		P_GrpStr	m_strValue;			//数値
 
-		P_PrmCircle	m_ccl;				//円形表示
+		//P_PrmCircle	m_ccl;				//円形表示
 
+		P_PrmRect	m_rectBg;			//矩形背景表示
+		P_PrmRect	m_rect;				//矩形表示
+		P_Grp		m_Break;			//Break表示
 
 	public:
 		DispBreak ();
@@ -48,10 +51,11 @@ namespace GAME
 
 	private:
 
-		void CLR ( bool bBreakOn, int32_t value );
+		void CLR ( bool hit, int32_t value );
 		void CLR_Red ();
 		void CLR_Blue ();
 		void CLR_White ();
+		void CLR_Gray ();
 
 
 		static const float BG_POS_X_1P;
@@ -65,6 +69,9 @@ namespace GAME
 		static const float HND_ROT_Y;
 
 		static const float Z_GAUGE_ACCEL;
+
+		static const int32_t RECT_W;
+		static const int32_t RECT_H;
 	};
 
 

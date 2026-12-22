@@ -95,6 +95,7 @@ namespace GAME
 
 		m_nActTransit = rhs.m_nActTransit;		//アクション移行回数
 		m_taikou = rhs.m_taikou;				//剣撃対抗
+		m_acc_Taikou = rhs.m_acc_Taikou;		//剣撃対抗加速度
 
 		m_reviseThrow = rhs.m_reviseThrow;		//投げ後の連続技中補正
 		m_reviseOverDrive = rhs.m_reviseOverDrive;		//超必後の連続技中補正
@@ -227,6 +228,10 @@ namespace GAME
 		m_vel_recoil = 0;
 		m_pos_x_recoil = 0;
 
+		m_acc_Taikou = 0;	//剣撃対抗加速度
+		m_chain_Taikou = 0;	//剣撃対抗回数
+
+
 		//@info Result用などシーン通して使うものはInitで初期化しない
 		//m_nActTransit
 
@@ -319,6 +324,9 @@ namespace GAME
 
 		//剣撃対抗不可
 		m_tmrTaikouNG->Reset ();
+
+		//相手の剣撃対抗回数
+		m_pOther.lock ()->GetrBtlPrm().SetChain_Taikou ( 0 );
 	}
 
 
@@ -488,6 +496,20 @@ namespace GAME
 		m_acc_recoil = 0;		//accは初速のみ
 
 
+
+
+		//剣撃対抗のみ(着地やアクション移行で終了しない)
+		m_posChara.x += m_acc_Taikou;
+		m_acc_Taikou *= 0.9f;	//Velは減衰
+		if ( std::abs ( m_acc_Taikou ) < 0.01f ) { m_acc_Taikou = 0; }	
+
+		if ( Is1P () )
+		{
+			DBGOUT_WND_F ( DBGOUT_2, U"m_chain_Taikou = {}"_fmt( m_chain_Taikou ) );
+		}
+#if 0
+#endif // 0
+
 		//---------------
 		//画面端 (キャラ移動補正)
 		float wall_L = (float)FIELD_EDGE + G_FTG()->GetWallLeft ();
@@ -568,7 +590,7 @@ namespace GAME
 
 		if ( GetPlayerID () == PLAYER_ID_2 )
 		{
-			DBGOUT_WND_F ( DBGOUT_0, U"m_tmrWhiteDamage = {}"_fmt( m_tmrWhiteDamage->GetTime () ) );
+			//DBGOUT_WND_F ( DBGOUT_0, U"m_tmrWhiteDamage = {}"_fmt( m_tmrWhiteDamage->GetTime () ) );
 		}
 
 #endif // 0

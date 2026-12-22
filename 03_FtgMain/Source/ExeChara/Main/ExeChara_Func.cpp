@@ -34,7 +34,8 @@ namespace GAME
 		//デバッグ表示
 		if ( GetPlayerID () == PLAYER_ID_2 )
 		{
-			DBGOUT_WND_F ( DBGOUT_0, U"m_btlPrm.m_acc_recoil = {}"_fmt( m_btlPrm.GetAccRecoil() ) );
+			DBGOUT_WND_F ( DBGOUT_0, U"[2p] m_btlPrm.m_acc_recoil = {}"_fmt( m_btlPrm.GetAccRecoil() ) );
+			DBGOUT_WND_F ( DBGOUT_1, U"[2p] m_btlPrm.m_acc_Taikou = {}"_fmt( m_btlPrm.GetAcc_Taikou() ) );
 		}
 
 	}
@@ -154,8 +155,10 @@ namespace GAME
 		//pOther->m_btlPrm.GetTmr_Taikou()->Clear ();;
 
 
+
 		//-----------------------------------------------------
-		//以下、成立時
+		//◆◆◆　以下、『剣撃対抗』成立時
+		//-----------------------------------------------------
 		P_CharaInput pChInp = pOther->GetpCharaInput();
 
 		//---------------------------------------------
@@ -300,6 +303,7 @@ namespace GAME
 
 		//値を大きくする
 
+#if 0
 		//ブレイク値補正
 		float break_revise = 10;
 		float break_rate = (float)m_btlPrm.GetBreak() / (float)BREAK_MAX;
@@ -309,10 +313,21 @@ namespace GAME
 		//break_revise *= break_rate * break_push;
 
 		break_revise *= break_rate;
-
-
 		accRecoil *= break_revise;
+#endif // 0
+		
+#if 0
+		//固定補正
 		//accRecoil *= 5;
+#endif // 0
+
+		//剣撃対抗回数補正
+		int32_t chain_taikou = pOther->m_btlPrm.GetChain_Taikou ();
+		//accRecoil *= 1.f + ( float ) chain_taikou * 0.1f;
+		accRecoil *= 1.f + ( float ) chain_taikou * 0.5f;
+		//accRecoil *= 1.f + ( float ) chain_taikou * 1.1f;
+		//0.1倍ずつ増加する
+
 
 		//移動量を向きに合わせる
 		//accRecoil += -10;
@@ -354,17 +369,29 @@ namespace GAME
 		//---------------------
 		//値を再保存
 
+		m_btlPrm.SetAcc_Taikou ( accRecoil );
+		pOther->m_btlPrm.SetAcc_Taikou ( accRecoil_other );
+#if 0
+
 		if ( bInputBack )
 		{
 			//後ろ対抗：相手自身が下がる(方向逆)
 			m_btlPrm.SetAccRecoil ( -1.f * accRecoil_other );
+			m_btlPrm.SetAcc_Taikou ( -1.f * accRecoil_other );
 			pOther->m_btlPrm.SetAccRecoil ( -1.f * accRecoil );
 		}
 		else
 		{
 			m_btlPrm.SetAccRecoil ( accRecoil );
+			m_btlPrm.SetAcc_Taikou ( accRecoil );
 			pOther->m_btlPrm.SetAccRecoil ( accRecoil_other );
 		}
+
+#endif // 0
+
+
+		//剣撃対抗成立カウント
+		pOther->m_btlPrm.AddChain_Taikou ( 1 );
 
 #if 0
 		//==========================================

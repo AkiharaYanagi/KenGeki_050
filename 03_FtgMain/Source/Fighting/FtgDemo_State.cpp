@@ -66,16 +66,28 @@ namespace GAME
 	{
 		m_timer = std::make_shared < Timer > ();
 
-
-		m_timer->SetTargetTime ( 180 );
-//		m_timer->SetTargetTime ( 260 );	//エネミーゼロ用
-
-
 		m_name.assign ( U"FTG_DM_Greeting" );
 	}
 
 	void FTG_DM_Greeting::Start ()
 	{
+		//キャラ名を取得
+		P_Param pParam = m_prmFtgDemo->GetpSceneParam ();
+		GameSettingFile & stg = pParam->GetGameSetting();
+		CHARA_NAME name1p = stg.GetCharaName1p ();
+		CHARA_NAME name2p = stg.GetCharaName2p ();
+		bool bE0_1p = CHARA_NAME::CHARA_ENEMY_ZERO == name1p;
+		bool bE0_2p = CHARA_NAME::CHARA_ENEMY_ZERO == name2p;
+		if ( bE0_1p || bE0_2p )
+		{
+			m_timer->SetTargetTime ( 280 );	//エネミーゼロ用
+		}
+		else
+		{
+			m_timer->SetTargetTime ( 180 ); //通常キャラ用
+		}
+
+
 		m_timer->Start ();
 		GetpMutualChara ()->StartGreeting ();
 	}

@@ -127,6 +127,7 @@ namespace GAME
 		float	m_pos_x_recoil { 0 };	//反動(ノックバック)位置
 
 		float	m_acc_Taikou { 0.f };	//剣撃対抗の個別保存値
+		int		m_chain_Taikou { 0 };	//剣撃対抗の連続回数
 
 
 		//演出
@@ -257,7 +258,10 @@ namespace GAME
 
 		GET_SET ( _CLR, GetColor, SetColor, m_color )
 
-		GET_SET ( int32_t, GetTaikou, SetTaikou, m_taikou )	//剣撃対抗
+		GET_SET ( bool, GetTaikou, SetTaikou, m_taikou )	//剣撃対抗
+		GET_SET ( float, GetAcc_Taikou, SetAcc_Taikou, m_acc_Taikou )//剣撃対抗加速度
+		GET_SET ( int32_t, GetChain_Taikou, SetChain_Taikou, m_chain_Taikou )	//剣撃対抗回数
+
 		GET_SET ( float, GetReviseThrow, SetReviseThrow, m_reviseThrow )
 		GET_SET ( float, GetReviseOverDrive, SetReviseOverDrive, m_reviseOverDrive )
 		GET_SET ( float, GetCnfmRvs, SetCnfmRvs, m_confirmed_revise )
@@ -303,6 +307,7 @@ namespace GAME
 		void IncChainHitNum ();
 		void AddBreak ( int32_t n );
 		void AddBreakPush ( int32_t n );
+		void AddChain_Taikou ( int32_t n ) { m_chain_Taikou += n; }
 
 		//----
 		//処理まとめ
